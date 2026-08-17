@@ -341,8 +341,8 @@ func (s *Service) allocate(w Work, r *domain.Requisition) {
 				continue
 			}
 			holder, ok := w.GetRequisition(e.AssignedTo)
-			if !ok {
-				continue
+			if !ok || holder.Status != domain.StatusVerified {
+				continue // asset already committed to delivery; must wait
 			}
 			if r.Beats(holder) {
 				holder.EquipmentID = ""
